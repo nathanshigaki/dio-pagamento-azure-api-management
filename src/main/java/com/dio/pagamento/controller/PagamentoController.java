@@ -1,6 +1,9 @@
 package com.dio.pagamento.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,8 +23,14 @@ public class PagamentoController {
     private PagamentoService pagamentoService;
 
     @PostMapping
-    @Operation(summary = "Processar pagamento")
-    public PagamentoResponse criarPagamento(@RequestBody PagamentoRequest request) {
+    @Operation(summary = "Processar novo pagamento")
+    public PagamentoResponse criar(@RequestBody PagamentoRequest request) {
         return pagamentoService.processar(request);
+    }
+
+    @GetMapping
+    @Operation(summary = "Listar todas as transações realizadas")
+    public List<PagamentoResponse> listar() {
+        return pagamentoService.listarTodos();
     }
 }
